@@ -1,0 +1,17 @@
+name: Build ISO
+on: workflow_dispatch
+jobs:
+  iso:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker run --rm --privileged -v "$PWD:/src" -w /src debian:trixie bash -c "chmod +x BUILD.sh tools/*.sh config/hooks/normal/* config/includes.chroot/usr/local/bin/* && ./BUILD.sh"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-2814
+          path: |
+            Windows_2814_Professional.iso*
+            *.iso
+            *.log
