@@ -6,12 +6,23 @@ jobs:
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
-      - run: docker run --rm --privileged -v "$PWD:/src" -w /src debian:trixie bash -c "chmod +x BUILD.sh tools/*.sh config/hooks/normal/* config/includes.chroot/usr/local/bin/* && ./BUILD.sh"
+      - name: Find project files
+        run: |
+          if [ -z "$(find . -name BUILD.sh)" ]; then
+            for z in $(find . -name '*.zip'); do unzip -o "$z" -d project; done
+          fi
+          if [ -z "$(find . -name BUILD.sh)" ]; then
+            echo "BUILD.sh not found. Upload the source zip."; ls -R; exit 1
+          fi
+      - name: Build
+        run: |
+          DIR=$(dirname "$(find . -name BUILD.sh | head -1)")
+          docker run --rm --privileged -v "$PWD/$DIR:/src" -w /src debian:trixie bash -c "chmod +x BUILD.sh tools/*.sh config/hooks/normal/* config/includes.chroot/usr/local/bin/* && ./BUILD.sh"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: windows-2814
           path: |
-            Windows_2814_Professional.iso*
-            *.iso
-            *.log
+            **/*.iso
+            **/*.sha256
+            **/*.log
