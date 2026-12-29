@@ -7,15 +7,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unzip project
-        run: unzip -o Windows_2814_Professional_source.zip -d project
+        run: |
+          ZIP=$(find . -iname '*.zip' | head -1)
+          if [ -z "$ZIP" ]; then echo "NO ZIP FOUND. Files here:"; find . -type f -not -path './.git/*'; exit 1; fi
+          unzip -o "$ZIP" -d project
       - name: Build
         run: |
-          docker run --rm --privileged -v "$PWD/project:/src" -w /src debian:trixie bash -c "mkdir -p config/includes.chroot/usr/share/backgrounds/w2814 && chmod +x BUILD.sh tools/*.sh config/hooks/normal/* config/includes.chroot/usr/local/bin/* && ./BUILD.sh"
+          DIR=$(dirname "$(find project -name BUILD.sh | head -1)")
+          docker run --rm --privileged -v "$PWD/$DIR:/src" -w /src debian:trixie bash -c "mkdir -p config/includes.chroot/usr/share/backgrounds/w2814 && chmod +x BUILD.sh tools/*.sh config/hooks/normal/* config/includes.chroot/usr/local/bin/* && ./BUILD.sh"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: windows-2814
           path: |
-            project/*.iso
-            project/*.sha256
-            project/*.log
+            project/**/*.iso
+            project/**/*.sha256
+            project/**/*.log
