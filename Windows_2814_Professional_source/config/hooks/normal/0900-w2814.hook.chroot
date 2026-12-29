@@ -1,0 +1,7 @@
+#!/bin/sh
+set -e
+sed -i 's/^PRETTY_NAME=.*/PRETTY_NAME="Windows 2814 Professional (ピンク)"/' /usr/lib/os-release
+echo 'Windows 2814 Professional \n \l' > /etc/issue
+systemctl enable w2814-ready.service
+plymouth-set-default-theme w2814
+update-initramfs -u

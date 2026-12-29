@@ -1,0 +1,25 @@
+Window.SetBackgroundTopColor(0.10, 0.02, 0.18);
+Window.SetBackgroundBottomColor(0.28, 0.04, 0.32);
+W = Window.GetWidth(); H = Window.GetHeight();
+
+logo = Sprite(Image("logo.png"));
+logo.SetPosition(W/2 - Image("logo.png").GetWidth()/2, H*0.12, 1);
+
+track = Sprite(Image("track.png"));
+bx = W/2 - 160; by = H*0.78;
+track.SetPosition(bx, by, 1);
+block = Image("block.png");
+for (i = 0; i < 3; i++) { b[i] = Sprite(block); b[i].SetZ(2); }
+
+petal = Sprite(Image("petal.png"));
+t = 0;
+fun refresh() {
+  t++;
+  for (i = 0; i < 3; i++) {
+    x = Math.Int(t*4 + i*22) % 296;
+    b[i].SetPosition(bx + 3 + x, by + 3, 2);
+  }
+  petal.SetPosition(W/2 + Math.Sin(t/25)*190, H*0.70 + Math.Cos(t/12)*10, 3);
+  petal.SetOpacity(0.6 + 0.4*Math.Sin(t/10));
+}
+Plymouth.SetRefreshFunction(refresh);

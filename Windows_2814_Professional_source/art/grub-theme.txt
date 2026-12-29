@@ -1,0 +1,21 @@
+title-text: ""
+desktop-image: "../splash.png"
+terminal-font: "Unicode Regular 16"
++ boot_menu {
+  left = 15%
+  top = 58%
+  width = 70%
+  height = 28%
+  item_color = "#e8c8ff"
+  selected_item_color = "#ff8fd0"
+  item_height = 24
+  item_spacing = 6
+}
++ label {
+  left = 0
+  top = 92%
+  width = 100%
+  align = "center"
+  color = "#c9a0e8"
+  text = "Unofficial fan-made system. Not a Microsoft product."
+}
