@@ -1,6 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Install Windows 2814
-Exec=install-debian
-Icon=system-software-install
-Categories=System;

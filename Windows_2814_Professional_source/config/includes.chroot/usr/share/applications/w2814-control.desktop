@@ -1,6 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Control Panel
-Exec=xfce4-settings-manager
-Icon=preferences-system
-Categories=Settings;

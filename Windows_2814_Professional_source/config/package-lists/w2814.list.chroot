@@ -1,8 +1,0 @@
-live-boot live-config live-config-systemd
-xorg lightdm xfce4 xfce4-terminal thunar mousepad
-gvfs gvfs-backends x11-xserver-utils
-python3-gi gir1.2-gtk-3.0
-plymouth plymouth-themes
-calamares calamares-settings-debian
-network-manager-gnome firefox-esr
-fonts-noto-cjk fonts-dejavu-core sudo user-setup

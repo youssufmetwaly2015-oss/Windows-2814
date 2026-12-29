@@ -1,6 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=My Computer
-Exec=thunar computer:///
-Icon=computer
-Categories=System;

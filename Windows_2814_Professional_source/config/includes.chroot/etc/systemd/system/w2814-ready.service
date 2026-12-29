@@ -1,7 +1,0 @@
-[Unit]
-Description=Report that the desktop is up (used by the boot test)
-[Service]
-Type=simple
-ExecStart=/bin/sh -c 'until pgrep -x xfce4-panel >/dev/null; do sleep 3; done; echo W2814-DESKTOP-OK > /dev/ttyS0 || true'
-[Install]
-WantedBy=multi-user.target
